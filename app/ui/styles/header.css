@@ -1,9 +1,38 @@
-.header {
-    background-color: transparent;
+/* Classes prefixed with "navbar" because HeroUI already styles ".header" */
+.navbar {
+    background-color: rgb(39, 39, 39);
     height: 10vh;
+    min-height: 4rem;
     display: flex;
-    justify-content: center;
+    justify-content: space-between;
     align-items: center;
+    padding: 0 2rem;
     border-bottom-width: 4px;
     color: blanchedalmond;
+}
+
+.navbar-brand {
+    font-size: 1.25rem;
+    font-weight: 700;
+}
+
+.navbar-links {
+    display: flex;
+    gap: 0.5rem;
+}
+
+.navbar-link {
+    padding: 0.5rem 1rem;
+    border-radius: 0.5rem;
+    font-weight: 500;
+    transition: background-color 150ms;
+}
+
+.navbar-link:hover {
+    background-color: rgb(255 255 255 / 0.1);
+}
+
+.navbar-link.active {
+    background-color: blanchedalmond;
+    color: rgb(39, 39, 39);
 }
