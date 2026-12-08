@@ -1,11 +1,20 @@
+import Image from "next/image";
+
 export default function Home() {
   return (
-    <div className="flex flex-col flex-1 items-center justify-center font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-center py-32 px-16 dark:bg-black">
-        <h1 className="text-2xl font-semibold text-center">
-          Salut la famille, bienvenue sur le site de Cbour 🌞
-        </h1>
-      </main>
-    </div>
+    <main className="flex flex-1 w-full max-w-3xl mx-auto flex-col items-center justify-center gap-8 py-16 px-6 font-sans">
+      <h1 className="text-2xl font-semibold text-center">
+        Salut la famille, bienvenue sur le site de Cbour 🌞
+      </h1>
+      <Image
+        src="/reunis.jpeg"
+        alt="Réunis à Boursay"
+        width={4032}
+        height={3024}
+        sizes="(max-width: 768px) 100vw, 768px"
+        loading="eager"
+        className="w-full h-auto rounded-lg"
+      />
+    </main>
   );
 }
