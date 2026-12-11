@@ -2,7 +2,6 @@ import type { Metadata } from "next";
 import { Geist, Geist_Mono } from "next/font/google";
 import "./ui/styles/globals.css";
 import Header from "./ui/components/header";
-import Footer from "./ui/components/footer";
 
 const geistSans = Geist({
   variable: "--font-geist-sans",
@@ -33,7 +32,9 @@ export default function RootLayout({
         <link rel="icon" href="/house-with-garden.ico" sizes="any" />
       </head>
       <body className="min-h-full flex flex-col">
-        <Header />{children} <Footer /></body>
+        <Header />
+        {children}
+      </body>
     </html>
   );
 }
