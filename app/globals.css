@@ -1,0 +1,100 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+  --paper: #f2f4ef;
+  --surface: #ffffff;
+  --ink: #17251d;
+  --muted: #56645b;
+  --line: #d9dfd5;
+  --leaf: #1f5138;
+  --on-leaf: #ffffff;
+  --leak: #1b62b3;
+  --safety: #c22f1c;
+  --works: #8a5a00;
+  --other: #56645b;
+  --sky: #dde6e8;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #121814;
+    --surface: #1b231e;
+    --ink: #e8eee9;
+    --muted: #a0aea5;
+    --line: #2f3a33;
+    --leaf: #86cda4;
+    --on-leaf: #0e1d15;
+    --leak: #7fb8f5;
+    --safety: #ff917c;
+    --works: #e6b355;
+    --other: #a0aea5;
+    --sky: #26323a;
+  }
+}
+
+@theme inline {
+  --color-paper: var(--paper);
+  --color-surface: var(--surface);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-leaf: var(--leaf);
+  --color-on-leaf: var(--on-leaf);
+  --color-leak: var(--leak);
+  --color-safety: var(--safety);
+  --color-works: var(--works);
+  --color-other: var(--other);
+  --color-sky: var(--sky);
+  --font-sans: var(--font-body);
+  --font-display: var(--font-heading);
+}
+
+@layer base {
+  body {
+    background: var(--paper);
+    color: var(--ink);
+  }
+  h1,
+  h2,
+  h3 {
+    font-family: var(--font-heading);
+    text-wrap: balance;
+  }
+  button:not(:disabled),
+  summary {
+    cursor: pointer;
+  }
+  :focus-visible {
+    outline: 2px solid var(--leaf);
+    outline-offset: 2px;
+  }
+}
+
+@utility page {
+  @apply mx-auto w-full max-w-5xl px-4 pt-8 pb-16 sm:px-6;
+}
+
+@utility btn {
+  @apply inline-flex min-h-11 items-center justify-center gap-2 rounded-lg px-4 font-semibold transition-colors disabled:opacity-60;
+}
+
+@utility btn-primary {
+  @apply btn bg-leaf text-on-leaf hover:bg-leaf/90;
+}
+
+@utility btn-quiet {
+  @apply btn border border-line bg-surface hover:border-leaf;
+}
+
+@utility btn-danger {
+  @apply btn text-safety hover:bg-safety/10;
+}
+
+@utility field {
+  @apply min-h-11 w-full rounded-lg border border-line bg-surface px-3 py-2 text-base;
+}
+
+@utility link {
+  @apply font-semibold text-leaf underline underline-offset-4;
+}

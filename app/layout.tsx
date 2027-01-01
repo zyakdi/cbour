@@ -1,40 +1,27 @@
 import type { Metadata } from "next";
-import { Geist, Geist_Mono } from "next/font/google";
-import "./ui/styles/globals.css";
-import Header from "./ui/components/header";
+import { Bricolage_Grotesque, Figtree } from "next/font/google";
+import "./globals.css";
 
-const geistSans = Geist({
-  variable: "--font-geist-sans",
+const heading = Bricolage_Grotesque({
+  variable: "--font-heading",
   subsets: ["latin"],
 });
 
-const geistMono = Geist_Mono({
-  variable: "--font-geist-mono",
-  subsets: ["latin"],
-});
+const body = Figtree({ variable: "--font-body", subsets: ["latin"] });
 
 export const metadata: Metadata = {
-  title: "Le Site officiel de Cbour",
-  description: "Venez découvrir le site officiel de Cbour, plein de choses à venir ... 🤫 ",
+  title: { default: "Cbour", template: "%s · Cbour" },
+  description: "Le site de la maison de famille.",
+  icons: { icon: "/house-with-garden.ico" },
+  robots: { index: false, follow: false },
 };
 
 export default function RootLayout({
   children,
-}: Readonly<{
-  children: React.ReactNode;
-}>) {
+}: Readonly<{ children: React.ReactNode }>) {
   return (
-    <html
-      lang="en"
-      className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
-    >
-      <head>
-        <link rel="icon" href="/house-with-garden.ico" sizes="any" />
-      </head>
-      <body className="min-h-full flex flex-col">
-        <Header />
-        {children}
-      </body>
+    <html lang="fr" className={`${heading.variable} ${body.variable} antialiased`}>
+      <body className="min-h-dvh font-sans">{children}</body>
     </html>
   );
 }

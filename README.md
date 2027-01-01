@@ -1,36 +1,57 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Cbour
 
-## Getting Started
+Le site de la maison de famille : une To-Do partagée, la maison en 3D avec les
+travaux placés dessus, et le journal des travaux. Tout est derrière un code
+familial.
 
-First, run the development server:
+## Lancer le site en local
+
+Il faut Node 22 ou plus récent et pnpm.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
+pnpm install
+cp .env.example .env.local
 pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Remplis `FAMILY_CODE` et `SESSION_SECRET` dans `.env.local`. Laisse
+`DATABASE_URL` vide : une base Postgres embarquée est créée dans `.data/`, avec
+les travaux de départ. Supprimer `.data/` remet la base à zéro.
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+## Mettre en ligne sur Vercel
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+1. Dans le projet Vercel, onglet **Storage**, crée une base **Neon** et
+   relie-la au projet. Vercel ajoute `DATABASE_URL` tout seul.
+2. Dans **Settings > Environment Variables**, ajoute `FAMILY_CODE` et
+   `SESSION_SECRET` (`openssl rand -base64 32`).
+3. Déploie.
 
-## Learn More
+La base est créée ou mise à jour à chaque déploiement (`vercel-build`). S'il
+manque une variable, le déploiement de production s'arrête et la version en
+ligne reste en place.
 
-To learn more about Next.js, take a look at the following resources:
+Si les déploiements de prévisualisation utilisent la même base que la
+production, ils la mettent à jour aussi. Neon peut créer une branche de base par
+prévisualisation pour éviter cela.
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+## Comment c'est rangé
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+| Dossier | Contenu |
+| --- | --- |
+| `app/(site)` | Les pages : accueil, maison, tâches, journal |
+| `app/entrer`, `app/qui` | Le code familial, puis le choix du prénom |
+| `proxy.ts` | Bloque toutes les pages et tous les fichiers sans le code |
+| `lib/actions` | Tout ce qui modifie les données |
+| `lib/db`, `drizzle` | Le schéma de la base et ses migrations |
+| `components/house-scene.tsx` | La maison en 3D |
 
-## Deploy on Vercel
+Après une modification de `lib/db/schema.ts`, lance `pnpm db:generate`.
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+## Bon à savoir
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+- Changer `FAMILY_CODE` déconnecte tout le monde.
+- Les photos du journal sont réduites dans le navigateur avant l'envoi, ce qui
+  retire aussi leur position GPS. Elles sont stockées dans la base.
+- `public/maison.glb` vient de Sweet Home 3D. L'unité est le mètre et le centre
+  de la maison est à l'origine. Les repères des tâches utilisent ces
+  coordonnées.
